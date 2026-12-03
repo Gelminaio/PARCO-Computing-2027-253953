@@ -1,0 +1,15 @@
+# generated files, never committed: make recreates them
+/data/
+/bin/
+*.o
+*.part
+
+# editors and operating systems
+*~
+.*.swp
+.vscode/
+.idea/
+.DS_Store
+
+# Python
+__pycache__/
