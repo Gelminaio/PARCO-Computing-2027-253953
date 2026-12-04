@@ -1,0 +1,17 @@
+# Graphs used in the experiments, from the Stanford SNAP collection
+# (https://snap.stanford.edu/data/). One graph per line, columns separated by
+# spaces, lines that start with # are comments.
+#
+# name: SNAP name of the graph; the unpacked file is data/<name>.txt
+# nodes: number of nodes, as published on the SNAP page of the graph
+# edges: number of undirected edges, as published on the SNAP page
+# triangles: number of triangles, as published on the SNAP page
+# sha256: SHA-256 checksum of the unpacked text file
+# url: download link of the gzip-compressed edge list
+#
+# name           nodes    edges      triangles  sha256                                                            url
+ego-Facebook     4039     88234      1612010    f41c026ed8af3cc3359f1ca5573d0605fb09ae0eefa34544b820fd8c6e2ef296  https://snap.stanford.edu/data/facebook_combined.txt.gz
+ca-AstroPh       18772    198110     1351441    bd3e40ba69bfccc0b3d8a0b14f877ae6d034b841b7b782955963df0b402d5db7  https://snap.stanford.edu/data/ca-AstroPh.txt.gz
+com-DBLP         317080   1049866    2224385    ad025cd5933e163e3007e214b3554e0a99d735a3133d0a4e34fd001621219231  https://snap.stanford.edu/data/bigdata/communities/com-dblp.ungraph.txt.gz
+roadNet-CA       1965206  2766607    120676     04b991d4d5285bda35c699244ccdac9f4b35818c0d0bfb037b1f852be103b540  https://snap.stanford.edu/data/roadNet-CA.txt.gz
+com-Youtube      1134890  2987624    3056386    4edc86bde8bd96fb0e9abdec5cb3795e438c0304c81c1a6dbc8b65fc5189c6d0  https://snap.stanford.edu/data/bigdata/communities/com-youtube.ungraph.txt.gz
