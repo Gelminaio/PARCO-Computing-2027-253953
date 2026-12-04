@@ -8,7 +8,8 @@ Author: Pietro Gelmini, student ID 253953.
 
 ## Requirements
 
-Tested on Ubuntu 24.04. You need make, bash, gzip, curl (or wget) and sha256sum.
+Tested on Ubuntu 24.04. You need make, gcc with OpenMP, bash, gzip, curl (or wget)
+and sha256sum.
 
 ## Datasets
 
@@ -37,3 +38,8 @@ make data DATASETS="com-DBLP roadNet-CA"   # only the ones you name
 
 Each graph is saved in `data/<name>.txt`, and the script checks its sha256 before
 keeping it. Graphs already in `data/` are skipped.
+
+## Machine configuration
+
+`make sysinfo` saves the configuration of the machine (CPU, caches, memory, compiler,
+OpenMP version) in `results/sysinfo/<hostname>.txt`.
