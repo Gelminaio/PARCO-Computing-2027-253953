@@ -13,7 +13,7 @@ Tested on Ubuntu 24.04. You need bash, gzip, curl (or wget) and sha256sum.
 ## Datasets
 
 The graphs come from the [SNAP collection](https://snap.stanford.edu/data/).
-For now I use these five, from 88 thousand to 3 million edges:
+I use these eight, from 88 thousand to 117 million edges:
 
 | graph | nodes | edges | triangles |
 |---|---:|---:|---:|
@@ -22,12 +22,15 @@ For now I use these five, from 88 thousand to 3 million edges:
 | com-DBLP | 317,080 | 1,049,866 | 2,224,385 |
 | roadNet-CA | 1,965,206 | 2,766,607 | 120,676 |
 | com-Youtube | 1,134,890 | 2,987,624 | 3,056,386 |
+| as-Skitter | 1,696,415 | 11,095,298 | 28,769,868 |
+| com-LiveJournal | 3,997,962 | 34,681,189 | 177,820,130 |
+| com-Orkut | 3,072,441 | 117,185,083 | 627,584,181 |
 
 Nodes, edges and triangles are the values reported by SNAP. `datasets.txt` has the
 download link of each graph and the sha256 of the unpacked file.
 
 ```sh
-./scripts/download_datasets.sh                # all of them (about 35 MB, 150 MB unpacked)
+./scripts/download_datasets.sh                # all of them (about 640 MB, 2.6 GB unpacked)
 ./scripts/download_datasets.sh ego-Facebook   # only one
 ```
 

@@ -15,3 +15,6 @@ ca-AstroPh       18772    198110     1351441    bd3e40ba69bfccc0b3d8a0b14f877ae6
 com-DBLP         317080   1049866    2224385    ad025cd5933e163e3007e214b3554e0a99d735a3133d0a4e34fd001621219231  https://snap.stanford.edu/data/bigdata/communities/com-dblp.ungraph.txt.gz
 roadNet-CA       1965206  2766607    120676     04b991d4d5285bda35c699244ccdac9f4b35818c0d0bfb037b1f852be103b540  https://snap.stanford.edu/data/roadNet-CA.txt.gz
 com-Youtube      1134890  2987624    3056386    4edc86bde8bd96fb0e9abdec5cb3795e438c0304c81c1a6dbc8b65fc5189c6d0  https://snap.stanford.edu/data/bigdata/communities/com-youtube.ungraph.txt.gz
+as-Skitter       1696415  11095298   28769868   c1803669ed3f0b8e894715166e32f681570414b3e208884c8004d97d09e1f14d  https://snap.stanford.edu/data/as-skitter.txt.gz
+com-LiveJournal  3997962  34681189   177820130  9abdacaa0d4bad65bfb1e5e0134d2b52e129990d785ee95b0b1d3750b93d28b9  https://snap.stanford.edu/data/bigdata/communities/com-lj.ungraph.txt.gz
+com-Orkut        3072441  117185083  627584181  4ab39e4ab7eb7b0f9e653da09e947abbccf6aa271bdf4c7707ad3f5aa5909ab8  https://snap.stanford.edu/data/bigdata/communities/com-orkut.ungraph.txt.gz
