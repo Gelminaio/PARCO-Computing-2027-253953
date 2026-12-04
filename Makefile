@@ -3,6 +3,7 @@
 
 CC = gcc
 DATA_DIR = data
+SYSINFO = results/sysinfo/$(shell hostname -s).txt
 
 # graph names: first column of datasets.txt
 DATASETS := $(shell awk '$$1 ~ /^[A-Za-z]/ { print $$1 }' datasets.txt)
@@ -22,7 +23,9 @@ data-small: $(DATASETS_SMALL:%=$(DATA_DIR)/%.txt)
 $(DATA_DIR)/%.txt:
 	DATA_DIR=$(DATA_DIR) ./scripts/download_datasets.sh $*
 
+# write to .part first, so git describe does not see the old record as changed
 sysinfo:
 	@mkdir -p results/sysinfo
-	CC=$(CC) ./scripts/sysinfo.sh > results/sysinfo/$$(hostname -s).txt
-	@echo "saved results/sysinfo/$$(hostname -s).txt"
+	CC=$(CC) ./scripts/sysinfo.sh > $(SYSINFO).part
+	@mv $(SYSINFO).part $(SYSINFO)
+	@echo "saved $(SYSINFO)"
