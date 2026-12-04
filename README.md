@@ -8,7 +8,7 @@ Author: Pietro Gelmini, student ID 253953.
 
 ## Requirements
 
-Tested on Ubuntu 24.04. You need bash, gzip, curl (or wget) and sha256sum.
+Tested on Ubuntu 24.04. You need make, bash, gzip, curl (or wget) and sha256sum.
 
 ## Datasets
 
@@ -30,8 +30,9 @@ Nodes, edges and triangles are the values reported by SNAP. `datasets.txt` has t
 download link of each graph and the sha256 of the unpacked file.
 
 ```sh
-./scripts/download_datasets.sh                # all of them (about 640 MB, 2.6 GB unpacked)
-./scripts/download_datasets.sh ego-Facebook   # only one
+make data                                  # all of them (about 640 MB, 2.6 GB unpacked)
+make data-small                            # only the three smallest, for quick tests
+make data DATASETS="com-DBLP roadNet-CA"   # only the ones you name
 ```
 
 Each graph is saved in `data/<name>.txt`, and the script checks its sha256 before
