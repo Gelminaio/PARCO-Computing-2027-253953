@@ -1,0 +1,21 @@
+date:     2026-12-04 14:17
+host:     gelmini-ws
+os:       Ubuntu 24.04.5 LTS, kernel 7.0.0-43-generic
+memory:   14Gi
+compiler: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+_OPENMP:  201511
+OMP vars: none
+commit:   1077bfb-dirty
+
+CPU(s):                                  24
+Model name:                              AMD Ryzen 9 7900X 12-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      12
+Socket(s):                               1
+CPU max MHz:                             5737.9858
+L1d cache:                               384 KiB (12 instances)
+L1i cache:                               384 KiB (12 instances)
+L2 cache:                                12 MiB (12 instances)
+L3 cache:                                64 MiB (2 instances)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-23
