@@ -39,6 +39,23 @@ make data DATASETS="com-DBLP roadNet-CA"   # only the ones you name
 Each graph is saved in `data/<name>.txt`, and the script checks its sha256 before
 keeping it. Graphs already in `data/` are skipped.
 
+## Build and test
+
+```sh
+make                              # compiles bin/graphinfo
+make test                         # checks it on the small graphs in tests/
+bin/graphinfo data/com-DBLP.txt   # loads one graph and prints its size
+```
+
+`graphinfo` reads the edge list, removes self-loops and repeated edges (some files
+list every edge twice, as `u v` and `v u`), renumbers the nodes 0..n-1 and stores
+the graph in CSR form. Then it checks the CSR and prints the number of nodes and
+edges, the degrees and the loading time. The graphs in `tests/` are small enough to
+check by hand: `tests/expected.txt` has the right values.
+
+Nodes and edges match SNAP for all eight graphs, except the edges of ca-AstroPh:
+198,050 instead of 198,110, because SNAP also counts its 60 self-loops.
+
 ## Machine configuration
 
 `make sysinfo` saves the configuration of the machine (CPU, caches, memory, compiler,
