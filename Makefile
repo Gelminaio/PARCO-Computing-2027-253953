@@ -2,6 +2,7 @@
 # Run `make help` to see the targets.
 
 CC = gcc
+CFLAGS = -O2 -std=c11 -Wall -Wextra
 DATA_DIR = data
 SYSINFO = results/sysinfo/$(shell hostname -s).txt
 
@@ -9,12 +10,20 @@ SYSINFO = results/sysinfo/$(shell hostname -s).txt
 DATASETS := $(shell awk '$$1 ~ /^[A-Za-z]/ { print $$1 }' datasets.txt)
 DATASETS_SMALL = ego-Facebook ca-AstroPh com-DBLP
 
-.PHONY: help data data-small sysinfo
+.PHONY: all help data data-small sysinfo clean
+
+all: bin/graphinfo
 
 help:
+	@echo "make              build bin/graphinfo"
 	@echo "make data         download all the graphs in datasets.txt into $(DATA_DIR)/"
 	@echo "make data-small   only $(DATASETS_SMALL)"
 	@echo "make sysinfo      save the configuration of this machine in results/sysinfo/"
+	@echo "make clean        delete bin/"
+
+bin/graphinfo: src/graphinfo.c src/graph.c src/graph.h
+	@mkdir -p bin
+	$(CC) $(CFLAGS) -o $@ src/graphinfo.c src/graph.c
 
 data: $(DATASETS:%=$(DATA_DIR)/%.txt)
 
@@ -29,3 +38,6 @@ sysinfo:
 	CC=$(CC) ./scripts/sysinfo.sh > $(SYSINFO).part
 	@mv $(SYSINFO).part $(SYSINFO)
 	@echo "saved $(SYSINFO)"
+
+clean:
+	rm -rf bin
