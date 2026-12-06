@@ -10,12 +10,13 @@ SYSINFO = results/sysinfo/$(shell hostname -s).txt
 DATASETS := $(shell awk '$$1 ~ /^[A-Za-z]/ { print $$1 }' datasets.txt)
 DATASETS_SMALL = ego-Facebook ca-AstroPh com-DBLP
 
-.PHONY: all help data data-small sysinfo clean
+.PHONY: all help test data data-small sysinfo clean
 
 all: bin/graphinfo
 
 help:
 	@echo "make              build bin/graphinfo"
+	@echo "make test         run it on the small graphs in tests/"
 	@echo "make data         download all the graphs in datasets.txt into $(DATA_DIR)/"
 	@echo "make data-small   only $(DATASETS_SMALL)"
 	@echo "make sysinfo      save the configuration of this machine in results/sysinfo/"
@@ -24,6 +25,9 @@ help:
 bin/graphinfo: src/graphinfo.c src/graph.c src/graph.h
 	@mkdir -p bin
 	$(CC) $(CFLAGS) -o $@ src/graphinfo.c src/graph.c
+
+test: bin/graphinfo
+	./tests/run_tests.sh
 
 data: $(DATASETS:%=$(DATA_DIR)/%.txt)
 
