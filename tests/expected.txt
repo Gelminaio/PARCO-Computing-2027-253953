@@ -1,8 +1,8 @@
-#name n m max_degree, computed by hand
-example 6 8 4
-example-messy 7 8 4
-k4 4 6 3
-bowtie 5 6 4
-star 6 5 5
-empty 0 0 0
-random 8 12 4
+#name n m max_degree triangles, computed by hand
+example 6 8 4 3
+example-messy 7 8 4 3
+k4 4 6 3 4
+bowtie 5 6 4 2
+star 6 5 5 0
+empty 0 0 0 0
+random 8 12 4 4

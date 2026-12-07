@@ -16,7 +16,7 @@ all: bin/graphinfo bin/tc
 
 help:
 	@echo "make              build bin/graphinfo and bin/tc"
-	@echo "make test         run it on the small graphs in tests/"
+	@echo "make test         run them on the small graphs in tests/"
 	@echo "make data         download all the graphs in datasets.txt into $(DATA_DIR)/"
 	@echo "make data-small   only $(DATASETS_SMALL)"
 	@echo "make sysinfo      save the configuration of this machine in results/sysinfo/"
@@ -30,7 +30,7 @@ bin/tc: src/tc.c src/count.c src/count.h src/graph.c src/graph.h
 	@mkdir -p bin
 	$(CC) $(CFLAGS) -o $@ src/tc.c src/count.c src/graph.c
 
-test: bin/graphinfo
+test: bin/graphinfo bin/tc
 	./tests/run_tests.sh
 
 data: $(DATASETS:%=$(DATA_DIR)/%.txt)

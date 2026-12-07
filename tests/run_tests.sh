@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-#runs graphinfo on the graphs in tests/ and compares with expected.txt
+#runs graphinfo and tc on the graphs in tests/ and compares with expected.txt
 
 cd "$(dirname "$0")/.." || exit 1
 fail=0
 
-while read -r name n m dmax; do
+while read -r name n m dmax t || [ -n "$name" ]; do
     case "$name" in ""|"#"*) continue ;; esac
     if ! out=$(bin/graphinfo "tests/$name.txt"); then
         echo "FAIL  $name: graphinfo failed"
@@ -12,10 +12,14 @@ while read -r name n m dmax; do
         continue
     fi
     got=$(echo "$out" | awk '$1 == "n" { n = $2 } $1 == "m" { m = $2 } $1 == "degree" { d = $NF } END { print n, m, d }')
-    if [ "$got" = "$n $m $dmax" ]; then
+    #the count must not depend on the order of the vertices
+    for order in degree id; do
+        got="$got $(bin/tc "tests/$name.txt" $order | awk '$1 == "triangles" { print $2 }')"
+    done
+    if [ "$got" = "$n $m $dmax $t $t" ]; then
         echo "ok    $name"
     else
-        echo "FAIL  $name: got $got, expected $n $m $dmax"
+        echo "FAIL  $name: got $got, expected $n $m $dmax $t $t"
         fail=1
     fi
 done < tests/expected.txt
