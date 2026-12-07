@@ -42,9 +42,11 @@ keeping it. Graphs already in `data/` are skipped.
 ## Build and test
 
 ```sh
-make                              # compiles bin/graphinfo
-make test                         # checks it on the small graphs in tests/
+make                              # compiles bin/graphinfo and bin/tc
+make test                         # checks them on the small graphs in tests/
 bin/graphinfo data/com-DBLP.txt   # loads one graph and prints its size
+bin/tc data/com-DBLP.txt          # counts its triangles
+make verify                       # compares the triangles with SNAP's
 ```
 
 `graphinfo` reads the edge list, removes self-loops and repeated edges (some files
@@ -55,6 +57,17 @@ check by hand: `tests/expected.txt` has the right values.
 
 Nodes and edges match SNAP for all eight graphs, except the edges of ca-AstroPh:
 198,050 instead of 198,110, because SNAP also counts its 60 self-loops.
+
+`tc` gives every edge a direction, from the end with lower degree to the other one
+(same degree: lower number first). Then for each edge u -> v it counts the nodes that
+both u and v point to, with a merge of their two sorted lists, so each triangle is
+counted once. `bin/tc FILE id` orders the nodes by number instead: same count, but
+slower on graphs with big hubs. `tc` prints the triangles and the time to load, orient
+and count.
+
+`make verify` runs `tc` on every graph in `data/` and compares its triangles with the
+ones published by SNAP (column `triangles` of `datasets.txt`): they match for all
+eight graphs.
 
 ## Machine configuration
 
