@@ -12,10 +12,10 @@ DATASETS_SMALL = ego-Facebook ca-AstroPh com-DBLP
 
 .PHONY: all help test data data-small sysinfo clean
 
-all: bin/graphinfo
+all: bin/graphinfo bin/tc
 
 help:
-	@echo "make              build bin/graphinfo"
+	@echo "make              build bin/graphinfo and bin/tc"
 	@echo "make test         run it on the small graphs in tests/"
 	@echo "make data         download all the graphs in datasets.txt into $(DATA_DIR)/"
 	@echo "make data-small   only $(DATASETS_SMALL)"
@@ -25,6 +25,10 @@ help:
 bin/graphinfo: src/graphinfo.c src/graph.c src/graph.h
 	@mkdir -p bin
 	$(CC) $(CFLAGS) -o $@ src/graphinfo.c src/graph.c
+
+bin/tc: src/tc.c src/count.c src/count.h src/graph.c src/graph.h
+	@mkdir -p bin
+	$(CC) $(CFLAGS) -o $@ src/tc.c src/count.c src/graph.c
 
 test: bin/graphinfo
 	./tests/run_tests.sh
