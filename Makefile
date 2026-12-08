@@ -35,7 +35,7 @@ bin/tc_omp: src/tc_omp.c src/count.c src/count.h src/graph.c src/graph.h
 	@mkdir -p bin
 	$(CC) $(CFLAGS) -o $@ src/tc_omp.c src/count.c src/graph.c
 
-test: bin/graphinfo bin/tc
+test: bin/graphinfo bin/tc bin/tc_omp
 	./tests/run_tests.sh
 
 verify: bin/tc

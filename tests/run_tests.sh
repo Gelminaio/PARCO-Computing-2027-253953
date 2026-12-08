@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#runs graphinfo and tc on the graphs in tests/ and compares with expected.txt
+#runs graphinfo, tc and tc_omp on the graphs in tests/ and compares with expected.txt
 
 cd "$(dirname "$0")/.." || exit 1
 fail=0
@@ -16,10 +16,17 @@ while read -r name n m dmax t || [ -n "$name" ]; do
     for order in degree id; do
         got="$got $(bin/tc "tests/$name.txt" $order | awk '$1 == "triangles" { print $2 }')"
     done
-    if [ "$got" = "$n $m $dmax $t $t" ]; then
+    #nor on the threads and the schedule: all the runs of tc_omp must give one value
+    omp=$(for threads in 1 2 3 4; do
+        for schedule in static static,1 dynamic,1 guided; do
+            OMP_NUM_THREADS=$threads OMP_SCHEDULE=$schedule bin/tc_omp "tests/$name.txt" | awk '$1 == "triangles" { print $2 }'
+        done
+    done | sort -u | xargs)
+    got="$got $omp"
+    if [ "$got" = "$n $m $dmax $t $t $t" ]; then
         echo "ok    $name"
     else
-        echo "FAIL  $name: got $got, expected $n $m $dmax $t $t"
+        echo "FAIL  $name: got $got, expected $n $m $dmax $t $t $t"
         fail=1
     fi
 done < tests/expected.txt
