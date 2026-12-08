@@ -42,32 +42,31 @@ keeping it. Graphs already in `data/` are skipped.
 ## Build and test
 
 ```sh
-make                              # compiles bin/graphinfo and bin/tc
+make                              # compiles bin/graphinfo, bin/tc and bin/tc_omp
 make test                         # checks them on the small graphs in tests/
 bin/graphinfo data/com-DBLP.txt   # loads one graph and prints its size
 bin/tc data/com-DBLP.txt          # counts its triangles
+bin/tc_omp data/com-DBLP.txt      # counts them in parallel with OpenMP
 make verify                       # compares the triangles with SNAP's
 ```
 
-`graphinfo` reads the edge list, removes self-loops and repeated edges (some files
-list every edge twice, as `u v` and `v u`), renumbers the nodes 0..n-1 and stores
-the graph in CSR form. Then it checks the CSR and prints the number of nodes and
-edges, the degrees and the loading time. The graphs in `tests/` are small enough to
-check by hand: `tests/expected.txt` has the right values.
-
+`graphinfo` removes self-loops and repeated edges and stores the graph in CSR form.
 Nodes and edges match SNAP for all eight graphs, except the edges of ca-AstroPh:
 198,050 instead of 198,110, because SNAP also counts its 60 self-loops.
 
-`tc` gives every edge a direction, from the end with lower degree to the other one
-(same degree: lower number first). Then for each edge u -> v it counts the nodes that
-both u and v point to, with a merge of their two sorted lists, so each triangle is
-counted once. `bin/tc FILE id` orders the nodes by number instead: same count, but
-slower on graphs with big hubs. `tc` prints the triangles and the time to load, orient
-and count.
+`tc` orients every edge from the lower to the higher degree and counts each triangle
+once (`bin/tc FILE id` orients by node number instead). `tc_omp` does the same count
+with OpenMP and also prints the threads, the schedule and the imbalance (busiest
+thread over the mean). The usual OpenMP variables choose the threads, the schedule
+(default `dynamic,64`) and where the threads run:
 
-`make verify` runs `tc` on every graph in `data/` and compares its triangles with the
-ones published by SNAP (column `triangles` of `datasets.txt`): they match for all
-eight graphs.
+```sh
+OMP_NUM_THREADS=6 OMP_SCHEDULE=static bin/tc_omp data/as-Skitter.txt
+OMP_PLACES=cores OMP_PROC_BIND=close bin/tc_omp data/as-Skitter.txt
+```
+
+`make verify` runs `tc` and `tc_omp` on every graph in `data/` and compares their
+triangles with SNAP's: they match for all eight.
 
 ## Machine configuration
 

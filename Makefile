@@ -38,7 +38,7 @@ bin/tc_omp: src/tc_omp.c src/count.c src/count.h src/graph.c src/graph.h
 test: bin/graphinfo bin/tc bin/tc_omp
 	./tests/run_tests.sh
 
-verify: bin/tc
+verify: bin/tc bin/tc_omp
 	DATA_DIR=$(DATA_DIR) ./scripts/verify_snap.sh
 
 data: $(DATASETS:%=$(DATA_DIR)/%.txt)

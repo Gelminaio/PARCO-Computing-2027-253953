@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#runs tc on the graphs of datasets.txt found in data/ and compares the triangles with SNAP
+#runs tc and tc_omp on the graphs of datasets.txt found in data/ and compares the triangles with SNAP
 
 cd "$(dirname "$0")/.." || exit 1
 DATA_DIR=${DATA_DIR:-data}
@@ -14,17 +14,20 @@ while read -r name nodes edges triangles rest || [ -n "$name" ]; do
         continue
     fi
     found=1
-    if ! out=$(bin/tc "$file"); then
-        echo "FAIL  $name: tc failed"
+    if ! out=$(bin/tc "$file") || ! omp=$(bin/tc_omp "$file"); then
+        echo "FAIL  $name: tc or tc_omp failed"
         fail=1
         continue
     fi
     t=$(echo "$out" | awk '$1 == "triangles" { print $2 }')
     secs=$(echo "$out" | awk '$1 == "count" { print $2 }')
-    if [ "$t" = "$triangles" ]; then
-        echo "ok    $name: $t triangles, count $secs s"
+    t_omp=$(echo "$omp" | awk '$1 == "triangles" { print $2 }')
+    secs_omp=$(echo "$omp" | awk '$1 == "count" { print $2 }')
+    threads=$(echo "$omp" | awk '$1 == "threads" { print $2 }')
+    if [ "$t" = "$triangles" ] && [ "$t_omp" = "$triangles" ]; then
+        echo "ok    $name: $t triangles, count $secs s, $secs_omp s with $threads threads"
     else
-        echo "FAIL  $name: $t triangles, SNAP says $triangles"
+        echo "FAIL  $name: tc $t, tc_omp $t_omp triangles, SNAP says $triangles"
         fail=1
     fi
 done < datasets.txt
