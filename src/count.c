@@ -1,3 +1,4 @@
+#include <omp.h>
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -69,6 +70,28 @@ uint64_t count_triangles(const struct graph *f) {
             uint32_t v = a[k];
             t += merge_count(a, p, f->col + f->row_ptr[v], f->row_ptr[v + 1] - f->row_ptr[v]);
         }
+    }
+    return t;
+}
+
+uint64_t count_triangles_omp(const struct graph *f, double *busy) {
+    uint64_t t = 0;
+    //f and busy are shared, every thread gets its own t and at the end they are added up
+    #pragma omp parallel default(none) shared(f, busy) reduction(+:t)
+    {
+        double start = omp_get_wtime();
+        //f is only read, so the vertices can go to any thread
+        #pragma omp for schedule(runtime) nowait
+        //same for of count_triangles
+        for (uint32_t u = 0; u < f->n; u++) {
+            const uint32_t *a = f->col + f->row_ptr[u];
+            uint64_t p = f->row_ptr[u + 1] - f->row_ptr[u];
+            for (uint64_t k = 0; k < p; k++) {
+                uint32_t v = a[k];
+                t += merge_count(a, p, f->col + f->row_ptr[v], f->row_ptr[v + 1] - f->row_ptr[v]);
+            }
+        }
+        busy[omp_get_thread_num()] = omp_get_wtime() - start;
     }
     return t;
 }

@@ -2,7 +2,7 @@
 # Run `make help` to see the targets.
 
 CC = gcc
-CFLAGS = -O2 -std=c11 -Wall -Wextra
+CFLAGS = -O2 -std=c11 -Wall -Wextra -fopenmp
 DATA_DIR = data
 SYSINFO = results/sysinfo/$(shell hostname -s).txt
 
