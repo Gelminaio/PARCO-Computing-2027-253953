@@ -12,10 +12,10 @@ DATASETS_SMALL = ego-Facebook ca-AstroPh com-DBLP
 
 .PHONY: all help test verify data data-small sysinfo clean
 
-all: bin/graphinfo bin/tc
+all: bin/graphinfo bin/tc bin/tc_omp
 
 help:
-	@echo "make              build bin/graphinfo and bin/tc"
+	@echo "make              build bin/graphinfo, bin/tc and bin/tc_omp"
 	@echo "make test         run them on the small graphs in tests/"
 	@echo "make verify       compare the triangles of the graphs in $(DATA_DIR)/ with SNAP"
 	@echo "make data         download all the graphs in datasets.txt into $(DATA_DIR)/"
@@ -30,6 +30,10 @@ bin/graphinfo: src/graphinfo.c src/graph.c src/graph.h
 bin/tc: src/tc.c src/count.c src/count.h src/graph.c src/graph.h
 	@mkdir -p bin
 	$(CC) $(CFLAGS) -o $@ src/tc.c src/count.c src/graph.c
+
+bin/tc_omp: src/tc_omp.c src/count.c src/count.h src/graph.c src/graph.h
+	@mkdir -p bin
+	$(CC) $(CFLAGS) -o $@ src/tc_omp.c src/count.c src/graph.c
 
 test: bin/graphinfo bin/tc
 	./tests/run_tests.sh
