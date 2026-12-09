@@ -60,9 +60,9 @@ static uint64_t merge_count(const uint32_t *a, uint64_t p, const uint32_t *b, ui
     return c;
 }
 
-uint64_t count_triangles(const struct graph *f) {
+uint64_t count_rows(const struct graph *f, uint32_t first, uint32_t last) {
     uint64_t t = 0;
-    for (uint32_t u = 0; u < f->n; u++) {
+    for (uint32_t u = first; u < last; u++) {
         const uint32_t *a = f->col + f->row_ptr[u];
         uint64_t p = f->row_ptr[u + 1] - f->row_ptr[u];
         //each triangle u v w is found once, here: w is in both rows
@@ -72,6 +72,10 @@ uint64_t count_triangles(const struct graph *f) {
         }
     }
     return t;
+}
+
+uint64_t count_triangles(const struct graph *f) {
+    return count_rows(f, 0, f->n);
 }
 
 uint64_t count_triangles_omp(const struct graph *f, double *busy) {
