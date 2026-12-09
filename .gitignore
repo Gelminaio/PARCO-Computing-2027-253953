@@ -3,6 +3,7 @@
 /bin/
 *.o
 *.part
+*.old
 
 # editors and operating systems
 *~

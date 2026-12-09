@@ -10,7 +10,7 @@ SYSINFO = results/sysinfo/$(shell hostname -s).txt
 DATASETS := $(shell awk '$$1 ~ /^[A-Za-z]/ { print $$1 }' datasets.txt)
 DATASETS_SMALL = ego-Facebook ca-AstroPh com-DBLP
 
-.PHONY: all help test verify data data-small sysinfo clean
+.PHONY: all help test verify bench data data-small sysinfo clean
 
 all: bin/graphinfo bin/tc bin/tc_omp bin/bench bin/chunks
 
@@ -18,6 +18,7 @@ help:
 	@echo "make              build the programs in bin/: graphinfo, tc, tc_omp, bench and chunks"
 	@echo "make test         run them on the small graphs in tests/"
 	@echo "make verify       compare the triangles of the graphs in $(DATA_DIR)/ with SNAP"
+	@echo "make bench        run all the benchmarks, results in results/<host>/ (about an hour)"
 	@echo "make data         download all the graphs in datasets.txt into $(DATA_DIR)/"
 	@echo "make data-small   only $(DATASETS_SMALL)"
 	@echo "make sysinfo      save the configuration of this machine in results/sysinfo/"
@@ -48,6 +49,9 @@ test: bin/graphinfo bin/tc bin/tc_omp
 
 verify: bin/tc bin/tc_omp
 	DATA_DIR=$(DATA_DIR) ./scripts/verify_snap.sh
+
+bench: all
+	CFLAGS="$(CFLAGS)" DATA_DIR=$(DATA_DIR) ./scripts/bench.sh
 
 data: $(DATASETS:%=$(DATA_DIR)/%.txt)
 

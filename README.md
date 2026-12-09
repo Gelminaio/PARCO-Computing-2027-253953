@@ -68,6 +68,17 @@ OMP_PLACES=cores OMP_PROC_BIND=close bin/tc_omp data/as-Skitter.txt
 `make verify` runs `tc` and `tc_omp` on every graph in `data/` and compares their
 triangles with SNAP's: they match for all eight.
 
+## Benchmarks
+
+```sh
+make bench               # all the benchmarks on this machine, about 70 minutes
+qsub scripts/bench.pbs   # the same on a whole node of the cluster
+```
+
+`make bench` loads each graph once and times every setting with one warm-up run and
+10 timed runs (com-Orkut 5). The time of every run, the machine and where the threads
+ran are saved in `results/<host>/`.
+
 ## Machine configuration
 
 `make sysinfo` saves the configuration of the machine (CPU, caches, memory, compiler,

@@ -1,0 +1,17 @@
+#!/bin/bash
+#all the benchmarks on one node of the cluster, a whole node so that no other job runs next to them
+#always the same kind of node (cpu_type Xeon6252N, 96 cpus), so that runs made on different days can be compared
+#from the folder of the repo: qsub scripts/bench.pbs, then qstat -u $USER until it is gone
+#results in results/<node>/, everything the job printed in bench.o
+#PBS -N tc_bench
+#PBS -o bench.o
+#PBS -j oe
+#PBS -q shortCPUQ
+#PBS -l walltime=05:00:00
+#PBS -l select=1:ncpus=96:mem=16gb:cpu_type=Xeon6252N
+#PBS -l place=excl
+
+module load GCC/13.3.0
+cd "$PBS_O_WORKDIR" || exit 1
+echo "node $(hostname), $(nproc) cpus for this job"
+make clean && make bench
