@@ -1,0 +1,209 @@
+machine: Intel(R) Xeon(R) Gold 6252N CPU @ 2.30GHz, 4 sockets x 24 cores; up to 96 threads
+
+graphs: vertices, edges and degrees (graphinfo), triangles (every run, equal to SNAP)
+  ego-Facebook           4039       88234  min 1, avg 43.69, max 1045         1612010
+  ca-AstroPh            18772      198050  min 0, avg 21.10, max 504          1351441
+  com-DBLP             317080     1049866  min 1, avg 6.62, max 343           2224385
+  roadNet-CA          1965206     2766607  min 1, avg 2.82, max 12             120676
+  com-Youtube         1134890     2987624  min 1, avg 5.27, max 28754         3056386
+  as-Skitter          1696415    11095298  min 1, avg 13.08, max 35455       28769868
+  com-LiveJournal     3997962    34681189  min 1, avg 17.35, max 14815      177820130
+  com-Orkut           3072441   117185083  min 1, avg 76.28, max 33313      627584181
+
+median seconds: load, orient and sequential count in both orders, count with 96 threads (dynamic,64, close) and its speedup, median [p90]
+  graph                load   or.deg    or.id  seq.deg   seq.id    P.deg     P.id  speedup
+  ego-Facebook       0.0089   0.0008        -   0.0232        -   0.0013        -  17.4 [17.1]
+  ca-AstroPh         0.0614   0.0022        -   0.0358        -   0.0006        -  60.6 [59.5]
+  com-DBLP           0.1116   0.0137        -   0.0599        -   0.0014        -  44.3 [38.6]
+  roadNet-CA         0.5686   0.0475   0.0201   0.0418        -   0.0020   0.0021  20.6 [20.4]
+  com-Youtube        0.3308   0.0314   0.0146   0.3254   2.5998   0.0045   0.8595  72.5 [72.2]
+  as-Skitter         1.1946   0.0902   0.0424   1.2976  40.7191   0.0174  10.4493  74.4 [74.4]
+  com-LiveJournal    4.1682   0.4261   0.1256   8.0515  14.1229   0.1106   0.5739  72.8 [72.6]
+  com-Orkut         15.8401   1.4830   0.3008  79.3231 152.4795   1.0388   3.0865  76.4 [76.3]
+  geometric mean of the speedups with 96 threads: 48.1
+
+strong scaling, degree order, dynamic,64, close: speedup (efficiency) by threads
+  ego-Facebook     1:1.0(1.02)  2:2.0(1.01)  4:3.8(0.96)  6:5.6(0.93)  8:7.4(0.92)  12:10.2(0.85)  16:12.9(0.81)  20:13.0(0.65)  24:12.9(0.54)  32:16.7(0.52)  48:17.6(0.37)  64:17.7(0.28)  96:17.4(0.18)
+  ca-AstroPh       1:1.0(1.00)  2:2.0(0.99)  4:3.8(0.94)  6:5.5(0.92)  8:7.3(0.91)  12:10.9(0.91)  16:14.5(0.90)  20:17.3(0.86)  24:19.3(0.80)  32:25.4(0.79)  48:35.7(0.74)  64:46.2(0.72)  96:60.6(0.63)
+  com-DBLP         1:1.0(1.02)  2:2.0(1.00)  4:3.8(0.96)  6:5.6(0.93)  8:7.4(0.93)  12:11.1(0.93)  16:14.8(0.93)  20:17.9(0.89)  24:20.3(0.85)  32:25.6(0.80)  48:32.2(0.67)  64:37.7(0.59)  96:44.3(0.46)
+  roadNet-CA       1:1.0(0.99)  2:1.8(0.92)  4:3.4(0.85)  6:4.8(0.81)  8:6.3(0.79)  12:9.3(0.77)  16:12.2(0.76)  20:14.7(0.73)  24:16.6(0.69)  32:20.0(0.63)  48:22.2(0.46)  64:21.6(0.34)  96:20.6(0.21)
+  com-Youtube      1:1.0(0.99)  2:2.0(0.98)  4:3.7(0.93)  6:5.4(0.91)  8:7.2(0.90)  12:10.8(0.90)  16:14.3(0.90)  20:17.3(0.87)  24:19.7(0.82)  32:26.6(0.83)  48:38.7(0.81)  64:51.8(0.81)  96:72.5(0.75)
+  as-Skitter       1:1.0(0.99)  2:2.0(0.98)  4:3.7(0.92)  6:5.4(0.90)  8:7.2(0.90)  12:10.8(0.90)  16:14.3(0.89)  20:17.0(0.85)  24:19.6(0.82)  32:26.6(0.83)  48:38.7(0.81)  64:51.9(0.81)  96:74.4(0.78)
+  com-LiveJournal  1:1.0(0.99)  2:2.0(0.98)  4:3.7(0.93)  6:5.5(0.92)  8:7.4(0.92)  12:11.1(0.92)  16:14.5(0.91)  20:17.3(0.87)  24:20.2(0.84)  32:27.0(0.84)  48:39.1(0.82)  64:52.0(0.81)  96:72.8(0.76)
+  com-Orkut        1:1.0(0.99)  2:1.9(0.97)  4:3.7(0.92)  6:5.5(0.92)  8:7.4(0.92)  12:11.1(0.92)  16:14.4(0.90)  20:17.2(0.86)  24:20.3(0.84)  32:27.0(0.85)  48:39.3(0.82)  64:52.6(0.82)  96:76.4(0.80)
+
+the claim: limit = sequential count / heaviest chunk, median [min-max] of the chunks runs, and the best speedup measured with dynamic,c
+  as-Skitter       degree chunk 1    rows  1091637-1091637 *  0.000285 s  limit  4552.9 [1123.4-4601.3]  measured 10.6 with 96 threads
+  as-Skitter       degree chunk 16   rows     5584-5599    *  0.001077 s  limit  1204.8 [1108.1-1204.8]  measured 67.4 with 96 threads
+  as-Skitter       degree chunk 64   rows      896-959     *  0.003288 s  limit   394.6 [393.9-395.5]  measured 74.4 with 96 threads
+  as-Skitter       degree chunk 256  rows    72448-72703      0.009806 s  limit   132.3 [131.9-132.4]  measured 56.1 with 96 threads
+  as-Skitter       degree chunk 1024 rows    60416-61439      0.017000 s  limit    76.3 [74.6-76.4]  measured 49.1 with 96 threads
+  as-Skitter       id     chunk 1    rows     7046-7046       1.557326 s  limit    26.1 [26.1-26.2]  measured 23.9 with 96 threads
+  as-Skitter       id     chunk 16   rows     7040-7055       5.700690 s  limit     7.1 [7.1-7.1]  measured 6.9 with 96 threads
+  as-Skitter       id     chunk 64   rows     7552-7615      10.334099 s  limit     3.9 [3.9-3.9]  measured 3.9 with 96 threads
+  as-Skitter       id     chunk 256  rows     7424-7679      10.839967 s  limit     3.8 [3.8-3.8]  measured 3.7 with 96 threads
+  as-Skitter       id     chunk 1024 rows     7168-8191      16.715647 s  limit     2.4 [2.4-2.4]  measured 2.4 with 96 threads
+  ca-AstroPh       degree chunk 1    rows    13862-13862   *  0.000023 s  limit  1556.0 [123.8-1556.0]  not measured
+  ca-AstroPh       degree chunk 16   rows    11520-11535   *  0.000075 s  limit   477.2 [112.9-477.2]  not measured
+  ca-AstroPh       degree chunk 64   rows     8320-8383    *  0.000238 s  limit   150.4 [79.5-151.0]  measured 60.6 with 96 threads
+  ca-AstroPh       degree chunk 256  rows    10496-10751   *  0.000630 s  limit    56.8 [44.7-56.8]  not measured
+  ca-AstroPh       degree chunk 1024 rows     6144-7167    *  0.002215 s  limit    16.2 [15.6-16.2]  not measured
+  com-DBLP         degree chunk 1    rows   210749-210749     0.000029 s  limit  2064.1 [2064.1-2137.8]  not measured
+  com-DBLP         degree chunk 16   rows   210784-210799     0.000239 s  limit   250.5 [249.4-251.5]  not measured
+  com-DBLP         degree chunk 64   rows   210752-210815     0.000657 s  limit    91.1 [90.8-91.1]  measured 44.3 with 96 threads
+  com-DBLP         degree chunk 256  rows   210688-210943     0.000836 s  limit    71.6 [71.5-71.8]  not measured
+  com-DBLP         degree chunk 1024 rows   209920-210943     0.000980 s  limit    61.1 [61.0-61.3]  not measured
+  com-LiveJournal  degree chunk 1    rows   117794-117794  *  0.001244 s  limit  6472.2 [6319.8-15912.0]  measured 26.4 with 96 threads
+  com-LiveJournal  degree chunk 16   rows  2528704-2528719    0.003657 s  limit  2201.7 [2200.5-2203.5]  measured 73.8 with 96 threads
+  com-LiveJournal  degree chunk 64   rows  2528704-2528767    0.011860 s  limit   678.9 [678.8-678.9]  measured 72.8 with 96 threads
+  com-LiveJournal  degree chunk 256  rows  2528512-2528767    0.038285 s  limit   210.3 [210.0-210.5]  measured 59.5 with 96 threads
+  com-LiveJournal  degree chunk 1024 rows  2528256-2529279    0.095257 s  limit    84.5 [84.5-84.6]  measured 42.4 with 96 threads
+  com-LiveJournal  id     chunk 1    rows     9766-9766       0.278600 s  limit    50.7 [50.7-50.7]  measured 34.8 with 96 threads
+  com-LiveJournal  id     chunk 16   rows     9760-9775       0.495808 s  limit    28.5 [28.5-28.5]  measured 26.3 with 96 threads
+  com-LiveJournal  id     chunk 64   rows     9728-9791       0.535587 s  limit    26.4 [26.4-26.4]  measured 24.6 with 96 threads
+  com-LiveJournal  id     chunk 256  rows     9728-9983       0.575746 s  limit    24.5 [24.5-24.6]  measured 23.1 with 96 threads
+  com-LiveJournal  id     chunk 1024 rows     9216-10239      0.624358 s  limit    22.6 [22.6-22.6]  measured 21.1 with 96 threads
+  com-Orkut        degree chunk 1    rows  1880647-1880647 *  0.001573 s  limit 50427.9 [49826.0-50621.0]  not measured
+  com-Orkut        degree chunk 16   rows  1068688-1068703    0.008168 s  limit  9711.4 [9701.9-9716.2]  not measured
+  com-Orkut        degree chunk 64   rows  1694528-1694591 *  0.027064 s  limit  2930.9 [2930.0-2931.4]  measured 76.4 with 96 threads
+  com-Orkut        degree chunk 256  rows  1002240-1002495    0.097175 s  limit   816.3 [815.6-816.5]  not measured
+  com-Orkut        degree chunk 1024 rows  1004544-1005567    0.293508 s  limit   270.3 [269.5-270.3]  not measured
+  com-Orkut        id     chunk 1    rows    43607-43607      1.518327 s  limit   100.4 [100.3-100.5]  not measured
+  com-Orkut        id     chunk 16   rows    42816-42831      1.985668 s  limit    76.8 [76.8-76.8]  not measured
+  com-Orkut        id     chunk 64   rows    42368-42431      2.707902 s  limit    56.3 [56.2-56.3]  measured 49.4 with 96 threads
+  com-Orkut        id     chunk 256  rows    42496-42751      6.246721 s  limit    24.4 [24.4-24.4]  not measured
+  com-Orkut        id     chunk 1024 rows    41984-43007     16.286305 s  limit     9.4 [9.4-9.4]  not measured
+  com-Youtube      degree chunk 1    rows     4648-4648    *  0.000069 s  limit  4715.7 [1122.0-4715.7]  measured 3.9 with 96 threads
+  com-Youtube      degree chunk 16   rows    20720-20735   *  0.000282 s  limit  1153.8 [1106.7-1162.1]  measured 48.2 with 96 threads
+  com-Youtube      degree chunk 64   rows    20672-20735      0.000939 s  limit   346.5 [345.4-347.6]  measured 72.5 with 96 threads
+  com-Youtube      degree chunk 256  rows    20992-21247      0.003150 s  limit   103.3 [103.2-103.5]  measured 74.3 with 96 threads
+  com-Youtube      degree chunk 1024 rows    20480-21503      0.010394 s  limit    31.3 [31.3-31.3]  measured 26.0 with 96 threads
+  com-Youtube      id     chunk 1    rows     1071-1071       0.828029 s  limit     3.1 [3.1-3.1]  measured 3.0 with 96 threads
+  com-Youtube      id     chunk 16   rows     1056-1071       0.832945 s  limit     3.1 [3.1-3.1]  measured 3.1 with 96 threads
+  com-Youtube      id     chunk 64   rows     1024-1087       0.841888 s  limit     3.1 [3.1-3.1]  measured 3.0 with 64 threads
+  com-Youtube      id     chunk 256  rows     1024-1279       0.907533 s  limit     2.9 [2.9-2.9]  measured 2.8 with 96 threads
+  com-Youtube      id     chunk 1024 rows     1024-2047       0.995764 s  limit     2.6 [2.6-2.6]  measured 2.5 with 96 threads
+  ego-Facebook     degree chunk 1    rows     2477-2477    *  0.000068 s  limit   341.1 [326.7-341.1]  not measured
+  ego-Facebook     degree chunk 16   rows     2544-2559       0.000430 s  limit    53.9 [53.9-54.6]  not measured
+  ego-Facebook     degree chunk 64   rows     2496-2559    *  0.001109 s  limit    20.9 [20.5-21.0]  measured 17.7 with 64 threads
+  ego-Facebook     degree chunk 256  rows     2304-2559       0.004061 s  limit     5.7 [5.5-5.7]  not measured
+  ego-Facebook     degree chunk 1024 rows     2048-3071       0.010609 s  limit     2.2 [2.2-2.2]  not measured
+  roadNet-CA       degree chunk 1    rows  1452143-1452143 *  0.000012 s  limit  3485.5 [2987.6-6971.0]  measured 0.3 with 96 threads
+  roadNet-CA       degree chunk 16   rows  1452128-1452143 *  0.000012 s  limit  3485.5 [2788.4-5975.1]  measured 5.1 with 96 threads
+  roadNet-CA       degree chunk 64   rows  1452096-1452159 *  0.000015 s  limit  2788.4 [2323.7-4182.6]  measured 22.2 with 48 threads
+  roadNet-CA       degree chunk 256  rows        0-255     *  0.000023 s  limit  1818.5 [1549.1-1901.2]  measured 59.0 with 96 threads
+  roadNet-CA       degree chunk 1024 rows        0-1023       0.000081 s  limit   516.4 [516.4-543.2]  measured 66.8 with 96 threads
+  (* the heaviest chunk was not the same in every run: rows of the median run)
+
+schedules with 96 threads, close: median count time (s), p90, imbalance, speedup
+  as-Skitter       degree dynamic,1       0.12198   0.12512   1.00  10.6
+  as-Skitter       degree dynamic,1024    0.02641   0.02657   1.58  49.1
+  as-Skitter       degree dynamic,16      0.01926   0.01939   1.00  67.4
+  as-Skitter       degree dynamic,256     0.02313   0.02326   1.37  56.1
+  as-Skitter       degree dynamic,64      0.01743   0.01745   1.03  74.4
+  as-Skitter       degree guided          0.08571   0.08614   5.37  15.1
+  as-Skitter       degree static          0.09722   0.09771   6.10  13.3
+  as-Skitter       id     dynamic,1       1.70350   1.74186   3.13  23.9
+  as-Skitter       id     dynamic,1024   17.13398  17.28730  38.24  2.4
+  as-Skitter       id     dynamic,16      5.86844   5.97928  12.61  6.9
+  as-Skitter       id     dynamic,256    11.00560  11.11166  24.50  3.7
+  as-Skitter       id     dynamic,64     10.44927  10.53145  23.05  3.9
+  as-Skitter       id     guided         37.89824  37.91603  88.21  1.1
+  as-Skitter       id     static         37.91071  37.92365  88.21  1.1
+  ca-AstroPh       degree dynamic,64      0.00059   0.00060   1.23  60.6
+  com-DBLP         degree dynamic,64      0.00135   0.00155   1.72  44.3
+  com-LiveJournal  degree dynamic,1       0.30482   0.30538   1.00  26.4
+  com-LiveJournal  degree dynamic,1024    0.18998   0.19249   1.83  42.4
+  com-LiveJournal  degree dynamic,16      0.10903   0.10954   1.00  73.8
+  com-LiveJournal  degree dynamic,256     0.13530   0.13607   1.30  59.5
+  com-LiveJournal  degree dynamic,64      0.11060   0.11089   1.04  72.8
+  com-LiveJournal  degree guided          1.04394   1.05199  10.61  7.7
+  com-LiveJournal  degree static          1.07174   1.07266  10.77  7.5
+  com-LiveJournal  id     dynamic,1       0.40604   0.44091   1.00  34.8
+  com-LiveJournal  id     dynamic,1024    0.67036   0.68904   3.79  21.1
+  com-LiveJournal  id     dynamic,16      0.53705   0.53963   2.91  26.3
+  com-LiveJournal  id     dynamic,256     0.61256   0.61699   3.44  23.1
+  com-LiveJournal  id     dynamic,64      0.57390   0.57522   3.19  24.6
+  com-LiveJournal  id     guided          4.59841   4.66086  28.76  3.1
+  com-LiveJournal  id     static          4.70047   4.72183  29.23  3.0
+  com-Orkut        degree dynamic,64      1.03876   1.03899   1.00  76.4
+  com-Orkut        id     dynamic,64      3.08647   3.11799   1.60  49.4
+  com-Youtube      degree dynamic,1       0.08359   0.08370   1.00  3.9
+  com-Youtube      degree dynamic,1024    0.01252   0.01275   2.86  26.0
+  com-Youtube      degree dynamic,16      0.00676   0.00678   1.00  48.2
+  com-Youtube      degree dynamic,256     0.00438   0.00439   1.05  74.3
+  com-Youtube      degree dynamic,64      0.00449   0.00450   1.00  72.5
+  com-Youtube      degree guided          0.04366   0.04481  10.15  7.5
+  com-Youtube      degree static          0.04390   0.04411  10.37  7.4
+  com-Youtube      id     dynamic,1       0.85584   0.85949   8.61  3.0
+  com-Youtube      id     dynamic,1024    1.02578   1.03275  34.91  2.5
+  com-Youtube      id     dynamic,16      0.84903   0.85366  25.92  3.1
+  com-Youtube      id     dynamic,256     0.92969   0.93416  31.12  2.8
+  com-Youtube      id     dynamic,64      0.85952   0.86597  28.10  3.0
+  com-Youtube      id     guided          2.05333   2.05666  72.48  1.3
+  com-Youtube      id     static          2.05650   2.06193  73.06  1.3
+  ego-Facebook     degree dynamic,64      0.00134   0.00136   4.34  17.4
+  roadNet-CA       degree dynamic,1       0.16209   0.16356   1.00  0.3
+  roadNet-CA       degree dynamic,1024    0.00063   0.00071   1.03  66.8
+  roadNet-CA       degree dynamic,16      0.00813   0.00819   1.00  5.1
+  roadNet-CA       degree dynamic,256     0.00071   0.00077   1.01  59.0
+  roadNet-CA       degree dynamic,64      0.00203   0.00205   1.00  20.6
+  roadNet-CA       degree guided          0.00086   0.00100   1.01  48.4
+  roadNet-CA       degree static          0.00064   0.00067   1.18  65.7
+  roadNet-CA       id     dynamic,1       0.16279   0.16387   1.00  -
+  roadNet-CA       id     dynamic,1024    0.00060   0.00068   1.04  -
+  roadNet-CA       id     dynamic,16      0.00785   0.00790   1.00  -
+  roadNet-CA       id     dynamic,256     0.00071   0.00076   1.01  -
+  roadNet-CA       id     dynamic,64      0.00205   0.00207   1.00  -
+  roadNet-CA       id     guided          0.00086   0.00095   1.01  -
+  roadNet-CA       id     static          0.00066   0.00066   1.28  -
+
+mapping, degree order, dynamic,64: median count time (s) with close and with spread, close / spread
+  as-Skitter         2 threads   0.66043   0.66366  0.995
+  as-Skitter         4 threads   0.35073   0.33447  1.049
+  as-Skitter         6 threads   0.23941   0.22348  1.071
+  as-Skitter         8 threads   0.17994   0.16840  1.068
+  as-Skitter        12 threads   0.12018   0.11818  1.017
+  as-Skitter        16 threads   0.09086   0.08909  1.020
+  as-Skitter        20 threads   0.07649   0.07312  1.046
+  as-Skitter        24 threads   0.06611   0.06102  1.083
+  as-Skitter        32 threads   0.04879   0.04588  1.063
+  as-Skitter        48 threads   0.03351   0.03081  1.088
+  as-Skitter        64 threads   0.02498   0.02437  1.025
+  as-Skitter        96 threads   0.01743   0.01782  0.978
+  com-LiveJournal    2 threads   4.10814   4.18196  0.982
+  com-LiveJournal    4 threads   2.16403   2.13055  1.016
+  com-LiveJournal    6 threads   1.45850   1.41389  1.032
+  com-LiveJournal    8 threads   1.09388   1.06960  1.023
+  com-LiveJournal   12 threads   0.72843   0.74270  0.981
+  com-LiveJournal   16 threads   0.55550   0.56019  0.992
+  com-LiveJournal   20 threads   0.46455   0.45703  1.016
+  com-LiveJournal   24 threads   0.39795   0.38113  1.044
+  com-LiveJournal   32 threads   0.29835   0.28629  1.042
+  com-LiveJournal   48 threads   0.20576   0.19132  1.076
+  com-LiveJournal   64 threads   0.15481   0.14890  1.040
+  com-LiveJournal   96 threads   0.11060   0.10896  1.015
+  com-Orkut          2 threads  41.08115  41.29053  0.995
+  com-Orkut          4 threads  21.48433  21.14243  1.016
+  com-Orkut          6 threads  14.36904  14.03206  1.024
+  com-Orkut          8 threads  10.76719  10.52535  1.023
+  com-Orkut         12 threads   7.16207   7.30684  0.980
+  com-Orkut         16 threads   5.49120   5.50943  0.997
+  com-Orkut         20 threads   4.60131   4.49238  1.024
+  com-Orkut         24 threads   3.91319   3.74420  1.045
+  com-Orkut         32 threads   2.93348   2.81003  1.044
+  com-Orkut         48 threads   2.01835   1.87464  1.077
+  com-Orkut         64 threads   1.50733   1.44899  1.040
+  com-Orkut         96 threads   1.03876   1.02027  1.018
+  com-Youtube        2 threads   0.16595   0.16609  0.999
+  com-Youtube        4 threads   0.08755   0.08361  1.047
+  com-Youtube        6 threads   0.05991   0.05564  1.077
+  com-Youtube        8 threads   0.04503   0.04209  1.070
+  com-Youtube       12 threads   0.03006   0.02940  1.022
+  com-Youtube       16 threads   0.02270   0.02223  1.021
+  com-Youtube       20 threads   0.01876   0.01820  1.030
+  com-Youtube       24 threads   0.01652   0.01520  1.086
+  com-Youtube       32 threads   0.01222   0.01149  1.063
+  com-Youtube       48 threads   0.00840   0.00778  1.079
+  com-Youtube       64 threads   0.00628   0.00614  1.023
+  com-Youtube       96 threads   0.00449   0.00453  0.991

@@ -1,0 +1,56 @@
+== ego-Facebook
+edge lines  88234 (0 self-loops)
+n           4039
+m           88234
+degree      min 1, avg 43.69, max 1045
+load        0.06 s
+checks      ok (0.00 s)
+== ca-AstroPh
+edge lines  396160 (60 self-loops)
+n           18772
+m           198050
+degree      min 0, avg 21.10, max 504
+load        0.18 s
+checks      ok (0.00 s)
+== com-DBLP
+edge lines  1049866 (0 self-loops)
+n           317080
+m           1049866
+degree      min 1, avg 6.62, max 343
+load        0.22 s
+checks      ok (0.02 s)
+== roadNet-CA
+edge lines  5533214 (0 self-loops)
+n           1965206
+m           2766607
+degree      min 1, avg 2.82, max 12
+load        0.82 s
+checks      ok (0.05 s)
+== com-Youtube
+edge lines  2987624 (0 self-loops)
+n           1134890
+m           2987624
+degree      min 1, avg 5.27, max 28754
+load        0.47 s
+checks      ok (0.05 s)
+== as-Skitter
+edge lines  11095298 (0 self-loops)
+n           1696415
+m           11095298
+degree      min 1, avg 13.08, max 35455
+load        1.37 s
+checks      ok (0.19 s)
+== com-LiveJournal
+edge lines  34681189 (0 self-loops)
+n           3997962
+m           34681189
+degree      min 1, avg 17.35, max 14815
+load        4.52 s
+checks      ok (0.91 s)
+== com-Orkut
+edge lines  117185083 (0 self-loops)
+n           3072441
+m           117185083
+degree      min 1, avg 76.28, max 33313
+load        17.04 s
+checks      ok (3.32 s)
