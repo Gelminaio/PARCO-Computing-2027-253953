@@ -73,11 +73,14 @@ triangles with SNAP's: they match for all eight.
 ```sh
 make bench               # all the benchmarks on this machine, about 70 minutes
 qsub scripts/bench.pbs   # the same on a whole node of the cluster
+make plots               # tables and figures from them (needs python3-matplotlib)
 ```
 
 `make bench` loads each graph once and times every setting with one warm-up run and
 10 timed runs (com-Orkut 5). The time of every run, the machine and where the threads
-ran are saved in `results/<host>/`.
+ran are saved in `results/<host>/`. `make plots` checks that every run found SNAP's
+triangles and writes to the same folder the medians, 90th percentiles and speedups
+(`summary.csv`, `tables.txt`) and four figures (`fig-*.pdf`).
 
 ## Machine configuration
 
