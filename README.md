@@ -71,16 +71,32 @@ triangles with SNAP's: they match for all eight.
 ## Benchmarks
 
 ```sh
-make bench               # all the benchmarks on this machine, about 70 minutes
+make bench               # all the benchmarks on this machine
 qsub scripts/bench.pbs   # the same on a whole node of the cluster
 make plots               # tables and figures from them (needs python3-matplotlib)
 ```
 
 `make bench` loads each graph once and times every setting with one warm-up run and
-10 timed runs (com-Orkut 5). The time of every run, the machine and where the threads
+10 timed runs (com-Orkut 5): about 80 minutes on my desktop, a bit more than 3 hours
+on a node of the cluster. The time of every run, the machine and where the threads
 ran are saved in `results/<host>/`. `make plots` checks that every run found SNAP's
 triangles and writes to the same folder the medians, 90th percentiles and speedups
-(`summary.csv`, `tables.txt`) and four figures (`fig-*.pdf`).
+(`summary.csv`, `tables.txt`) and four figures (`fig-*.pdf`). It does every folder
+of `results/`, while `python3 scripts/plots.py results/<host>` does only that one.
+
+## Results
+
+`results/` has the runs used in the report, one folder per machine:
+
+- `hpc3-c11-n06`: a whole node of the university's HPC cluster, with 4 Intel Xeon Gold
+  6252N (96 cores, no hyper-threading), from 1 to 96 threads; `job.txt` is what the
+  job printed.
+- `gelmini-ws`: my desktop, an AMD Ryzen 9 7900X (12 cores, 24 hardware threads), from
+  1 to 24 threads.
+
+Each folder has the raw times (`bench.csv`, `chunks.csv`, `bench.log`), the machine
+(`sysinfo.txt`), the graphs (`graphs.txt`) and what `make plots` wrote from them. The
+figures in the report are the ones of the cluster node.
 
 ## Machine configuration
 
