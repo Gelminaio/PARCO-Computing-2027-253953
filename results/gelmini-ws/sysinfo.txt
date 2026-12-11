@@ -1,0 +1,57 @@
+date:     2026-12-11 01:14
+host:     gelmini-ws
+os:       Ubuntu 24.04.5 LTS, kernel 7.0.0-43-generic
+memory:   14Gi
+compiler: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+_OPENMP:  201511
+OMP vars: OMP_AFFINITY_FORMAT=%N threads: thread %n on cpus %A OMP_PLACES=cores OMP_DISPLAY_AFFINITY=TRUE 
+commit:   42f210d
+
+CPU(s):                                  24
+Model name:                              AMD Ryzen 9 7900X 12-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      12
+Socket(s):                               1
+CPU max MHz:                             5737.9858
+L1d cache:                               384 KiB (12 instances)
+L1i cache:                               384 KiB (12 instances)
+L2 cache:                                12 MiB (12 instances)
+L3 cache:                                64 MiB (2 instances)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-23
+CFLAGS:   -O2 -std=c11 -Wall -Wextra -fopenmp
+runs:     10 (com-Orkut 5), threads 1,2,4,6,8,12,16,20,24
+
+CPU CORE SOCKET NODE L1d:L1i:L2:L3
+  0    0      0    0 0:0:0:0
+  1    1      0    0 1:1:1:0
+  2    2      0    0 2:2:2:0
+  3    3      0    0 3:3:3:0
+  4    4      0    0 4:4:4:0
+  5    5      0    0 5:5:5:0
+  6    6      0    0 8:8:8:1
+  7    7      0    0 9:9:9:1
+  8    8      0    0 10:10:10:1
+  9    9      0    0 11:11:11:1
+ 10   10      0    0 12:12:12:1
+ 11   11      0    0 13:13:13:1
+ 12    0      0    0 0:0:0:0
+ 13    1      0    0 1:1:1:0
+ 14    2      0    0 2:2:2:0
+ 15    3      0    0 3:3:3:0
+ 16    4      0    0 4:4:4:0
+ 17    5      0    0 5:5:5:0
+ 18    6      0    0 8:8:8:1
+ 19    7      0    0 9:9:9:1
+ 20    8      0    0 10:10:10:1
+ 21    9      0    0 11:11:11:1
+ 22   10      0    0 12:12:12:1
+ 23   11      0    0 13:13:13:1
+
+available: 1 nodes (0)
+node 0 cpus: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23
+node 0 size: 15055 MB
+node 0 free: 3058 MB
+node distances:
+node   0 
+  0:  10 
